@@ -1,5 +1,7 @@
 # Upstream edits — marker status and contribution candidates
 
+- Upstream candidate: UE4 PAK v9 unencrypted paks carrying GlobalShaderCache- alongside IoStore export bundles (.utoc/.ucas) are classified by inline_in_containers() in dm/gfx/tools/uepak.py (covered by test_uepak_v9.py); Demon Slayer -Kimetsu no Yaiba- The Hinokami Chronicles 1.53 (0100309016E7A000) profile and shader tables added.
+
 - Upstream candidate: Retro SNVN reader handles zstd records, aligned control sections and 60-byte ADIR entries. Synthetic records cover the changed reader; see docs/reference/shaders.md.
 
 - Upstream candidate: Android combined-handle uniform tables read both texture and sampler pools, retaining the upper sampler bits beyond the fixed 32-entry translation. Separate/raw tables retain the old path. See docs/reference/shaders.md.
