@@ -1,5 +1,7 @@
 # Upstream edits — marker status and contribution candidates
 
+- Persona 5 Tactica 1.1.0 (010087701B092000) Android profile, shader tables, and 30/60 fps display-pacing configuration added.
+
 - Upstream candidate: Retro SNVN reader handles zstd records, aligned control sections and 60-byte ADIR entries. Synthetic records cover the changed reader; see docs/reference/shaders.md.
 
 - Upstream candidate: Android combined-handle uniform tables read both texture and sampler pools, retaining the upper sampler bits beyond the fixed 32-entry translation. Separate/raw tables retain the old path. See docs/reference/shaders.md.
