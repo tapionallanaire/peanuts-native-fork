@@ -1,5 +1,7 @@
 # Upstream edits — marker status and contribution candidates
 
+- Upstream candidate: jump_scheduled_offsets() in dm/tools/patch_nso.py allows a table-base register copy (mov xB2, xB) between ldrsw and add x18 (covered by test_jump_copies.py); Persona 5 Strikers 1.0.0 (0100801011C3E000) Android profile, shader tables, and 30/60 fps FPSLocker code plan added.
+
 - Upstream candidate: Retro SNVN reader handles zstd records, aligned control sections and 60-byte ADIR entries. Synthetic records cover the changed reader; see docs/reference/shaders.md.
 
 - Upstream candidate: Android combined-handle uniform tables read both texture and sampler pools, retaining the upper sampler bits beyond the fixed 32-entry translation. Separate/raw tables retain the old path. See docs/reference/shaders.md.
