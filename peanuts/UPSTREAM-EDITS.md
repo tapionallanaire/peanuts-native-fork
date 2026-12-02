@@ -5546,3 +5546,21 @@ Hades II (`0100A00019DE0000`) came from upstream with its base game v0 only. The
 | `docs/agents/game-patches.md` | generated | Hades II's frame rate rows in the index (`dm/tools/docs_patches.py`) | generated page |
 
 Upstream candidate: yes (a profile row and a data file).
+
+
+## Metroid Prime 4: Beyond 1.1.0 Android profile and shared runtime fixes (2026-12-02)
+
+Adds the Android profile for Metroid Prime 4: Beyond (`010019A01E2F2000`, update 1.1.0 `v131072`, SDK 19.3.15, NVN) with Fast Prepare `shader_files.tsv` (146 shader-bearing files, 259,989 shaders) and integrates the six required shared fixes from upstream PRs #1162, #1164, #1165, #1166, #1168, and #1169 (packer mimalloc allocator, ordered fence completion polling, packed depth-stencil readback, `nvnTextureBuilderGetSwizzle`, fragment input array interpolation preservation, and sparse 3D volume partial row-band uploads).
+
+| File | Hunks | Change | Marker |
+|---|---|---|---|
+| `android/ondevice/dm_pack.c`, `dm/peanuts/pack_worker/pack_worker.c` | 1 each | Android mimalloc pre-init for large shader result sets (#1162) | `// PEANUTS(upstream-candidate):` |
+| `dm/gfx/vk_android/vka_dev.c`, `dm/tools/tests/test_vka_fence_poll.py` | 3 + new test | serialized CPU report completion on early fence polls (#1164) | `// PEANUTS(upstream-candidate):` |
+| `dm/gfx/vk_android/vka_depthpack_spv.h`, `dm/gfx/vk_android/vka_exec.c`, `dm/tools/tests/test_vka_depthpack.py` | new header + 3 + new test | packed D24S8 / D32FS8 depth-stencil readback (#1165) | `// PEANUTS(upstream-candidate):` |
+| `dm/gfx/nvn/hle_nvn.c`, `dm/gfx/tests/t_nvn.c` | 1 each | `nvnTextureBuilderGetSwizzle` (#1166) | `// PEANUTS(upstream-candidate):` |
+| `dm/gfx/tools/vk_android_build.py`, `vk_android_spv.py`, `vk_android_spvn.py`, `dm/gfx/nvn/dmsh_chain_vk.h`, tests | 1-3 each | preserve per-location fragment array interpolation (#1168) | `# PEANUTS(upstream-candidate):` |
+| `dm/gfx/tex/nvn_deswizzle.c`, `nvn_deswizzle.h`, `t_tex.c`, `dm/gfx/vk_android/vka_tex.c`, `test_vka_sparse_volume.py` | 1-3 + new test | sparse 3D volume row-band partial uploads (#1169) | `// PEANUTS(upstream-candidate):` |
+| `dm/games/010019A01E2F2000/*` (new) | whole files | 1.1.0 (`v131072`) profile, README, generated shader tables | `# PEANUTS:` / allow-listed |
+| `dm/games/README.md`, `docs/reference/*.md`, `docs/agents/symptoms.md` | 1-4 | profile row and subsystem reference entries | `<!-- PEANUTS -->` |
+
+Upstream candidate: shared fixes tracked separately in #1162-#1169; profile tracked in #1156.
